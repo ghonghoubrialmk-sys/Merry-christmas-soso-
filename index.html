@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas & Happy Birthday 🎄🎂</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 58px 40px 58px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(255, 215, 0, 0.14), transparent 36%),
+                radial-gradient(circle at 82% 78%, rgba(255, 105, 135, 0.14), transparent 38%),
+                linear-gradient(135deg, #163d24, #264f23, #6e0d15);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+        .bg-sparkle {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 245, 190, 0.85) 0%, rgba(255, 215, 0, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulseGlow 4.5s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(0.85); opacity: 0.25; }
+            50% { transform: scale(1.15); opacity: 0.65; }
+        }
+
+        /* ====== الزينة الكاملة مكان الخط البرتقالي (فوق - تحت - يمين - شمال) ====== */
+        .garland-top, .garland-bottom {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 46px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            pointer-events: none;
+            z-index: 3;
+            padding: 0 12px;
+        }
+        .garland-top {
+            top: 0;
+            background: linear-gradient(to bottom, rgba(16, 48, 28, 0.85), transparent);
+            border-bottom: 2px dashed rgba(255, 215, 0, 0.35);
+        }
+        .garland-bottom {
+            bottom: 0;
+            background: linear-gradient(to top, rgba(70, 12, 18, 0.85), transparent);
+            border-top: 2px dashed rgba(255, 215, 0, 0.35);
+        }
+        .side-garland {
+            position: fixed;
+            top: 46px;
+            bottom: 46px;
+            width: 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .side-garland.left {
+            left: 2px;
+        }
+        .side-garland.right {
+            right: 2px;
+        }
+        .side-garland::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+            background: linear-gradient(to bottom, rgba(255, 215, 0, 0.25), rgba(255, 255, 255, 0.4), rgba(255, 215, 0, 0.25));
+        }
+        .ornament {
+            position: relative;
+            z-index: 1;
+            font-size: 1.15rem;
+            filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.55));
+            animation: twinkle 2.8s ease-in-out infinite;
+        }
+        .ornament:nth-child(2n) { animation-delay: 0.7s; }
+        .ornament:nth-child(3n) { animation-delay: 1.4s; }
+        @keyframes twinkle {
+            0%, 100% { transform: scale(0.92) rotate(-4deg); opacity: 0.78; }
+            50% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+        }
+
+        /* ====== الشجرة مكان الخط الأحمر (الزاوية السفلية اليسرى) ====== */
+        .bg-tree {
+            position: fixed;
+            bottom: 34px;
+            left: 6px;
+            width: min(210px, 46vw);
+            height: auto;
+            opacity: 0.92;
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+        }
+        .tree-light {
+            animation: lightBlink 1.8s ease-in-out infinite alternate;
+        }
+        .tree-light:nth-child(odd) { animation-delay: 0.9s; }
+        @keyframes lightBlink {
+            from { opacity: 0.45; }
+            to { opacity: 1; filter: drop-shadow(0 0 6px #fff); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 36px 22px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+            position: relative;
+            z-index: 2;
+        }
+        .emojis {
+            font-size: 3rem;
+            margin-bottom: 8px;
+        }
+        h1 {
+            font-size: 2rem;
+            margin: 6px 0 26px;
+            color: #ffd700;
+            line-height: 1.35;
+            direction: ltr;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+        }
+        .btn {
+            background: linear-gradient(135deg, #ffe066, #ffd700);
+            color: #1a472a;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
+            direction: ltr;
+        }
+        .btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 24px rgba(255, 215, 0, 0.5);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        #secret-message {
+            display: none;
+            margin-top: 22px;
+            padding: 20px 18px;
+            background: rgba(0, 0, 0, 0.38);
+            border-radius: 16px;
+            font-size: 1.03rem;
+            line-height: 1.85;
+            border: 1px solid rgba(255, 215, 0, 0.32);
+            animation: fadeIn 0.5s ease;
+            white-space: pre-line;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .snowflake {
+            position: fixed;
+            top: -15px;
+            color: rgba(255, 255, 255, 0.92);
+            user-select: none;
+            z-index: 4;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-sparkle" style="width: 140px; height: 140px; top: 8%; right: 6%; animation-delay: 0s;"></div>
+    <div class="bg-sparkle" style="width: 110px; height: 110px; bottom: 12%; left: 5%; animation-delay: 1.5s;"></div>
+
+    <!-- زينة فوق -->
+    <div class="garland-top" aria-hidden="true">
+        <span class="ornament">🎄</span>
+        <span class="ornament">🔴</span>
+        <span class="ornament">✨</span>
+        <span class="ornament">🔔</span>
+        <span class="ornament">🟡</span>
+        <span class="ornament">🎀</span>
+        <span class="ornament">✨</span>
+        <span class="ornament">🔴</span>
+        <span class="ornament">🎄</span>
+    </div>
+
+    <!-- زينة تحت -->
+    <div class="garland-bottom" aria-hidden="true">
+        <span class="ornament">🎁</span>
+        <span class="ornament">🟡</span>
+        <span class="ornament">✨</span>
+        <span class="ornament">🔴</span>
+        <span class="ornament">🔔</span>
+        <span class="ornament">🟡</span>
+        <span class="ornament">✨</span>
+        <span class="ornament">🎁</span>
+    </div>
+
+    <!-- زينة يسار -->
+    <div class="side-garland left" aria-hidden="true">
+        <span class="ornament">🔴</span>
+        <span class="ornament">✨</span>
+        <span class="ornament">🟡</span>
+        <span class="ornament">🔔</span>
+        <span class="ornament">🎀</span>
+        <span class="ornament">✨</span>
+        <span class="ornament">🔴</span>
+        <span class="ornament">🟡</span>
+    </div>
+
+    <!-- زينة يمين -->
+    <div class="side-garland right" aria-hidden="true">
+        <span class="ornament">🟡</span>
+        <span class="ornament">🔔</span>
+        <span class="ornament">✨</span>
+        <span class="ornament">🔴</span>
+        <span class="ornament">🎄</span>
+        <span class="ornament">🟡</span>
+        <span class="ornament">✨</span>
+        <span class="ornament">🔴</span>
+    </div>
+
+    <!-- شجرة كريسماس أنيقة مكان الخط الأحمر (تحت على الشمال) -->
+    <svg class="bg-tree" viewBox="0 0 220 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- النجمة -->
+        <polygon points="110,12 121,39 150,39 127,57 136,84 110,67 84,84 93,57 70,39 99,39" fill="#ffd700" stroke="#fff3b0" stroke-width="2"/>
+        <!-- فروع الشجرة -->
+        <path d="M110 60 L54 134 L82 134 L38 192 L70 192 L22 252 L198 252 L150 192 L182 192 L138 134 L166 134 Z" fill="#1e6b3a" stroke="#124725" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M110 60 L66 134 L154 134 Z" fill="#288248"/>
+        <!-- حبال الزينة الذهبية -->
+        <path d="M84 112 Q110 128 136 112" stroke="#ffd700" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M64 166 Q110 188 156 166" stroke="#ffd700" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M44 222 Q110 248 176 222" stroke="#ffd700" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- الجذع -->
+        <rect x="92" y="252" width="36" height="30" rx="4" fill="#6b3e26"/>
+        <!-- اللمبات والكرات -->
+        <circle class="tree-light" cx="110" cy="96" r="6" fill="#ff4d6d"/>
+        <circle class="tree-light" cx="88" cy="126" r="6" fill="#ffd166"/>
+        <circle class="tree-light" cx="132" cy="126" r="6" fill="#72efdd"/>
+        <circle class="tree-light" cx="72" cy="176" r="7" fill="#ff4d6d"/>
+        <circle class="tree-light" cx="110" cy="162" r="6" fill="#ffd166"/>
+        <circle class="tree-light" cx="148" cy="176" r="7" fill="#ff9f1c"/>
+        <circle class="tree-light" cx="56" cy="230" r="7" fill="#72efdd"/>
+        <circle class="tree-light" cx="96" cy="222" r="7" fill="#ffd166"/>
+        <circle class="tree-light" cx="128" cy="228" r="7" fill="#ff4d6d"/>
+        <circle class="tree-light" cx="164" cy="230" r="7" fill="#ffd166"/>
+    </svg>
+
+    <div class="card">
+        <div class="emojis">🎄🎂✨</div>
+        <h1>Merry Christmas</h1>
+        <button class="btn" onclick="showSurprise()">Open Surprise 🎁</button>
+
+        <div id="secret-message">يا سووووسوووووو 🪿🪿🪿🪿🪿🪿
+حبيت اكون اول واحد يبعتلك رساله ف السنه الجديده 💗💗
+و بجد عايز اقولك أن انا مبسوط جدا بوجودك معايا دايما و نفضل نعمل ذكريات دايما حلوه كل السنين الي جايه ♥️♥️
+و يارب السنادي اكون السبب دايما ف ضحكتك و انبساطك علي طول و افضل دايما معاكي 💗
+كل سنه و انتي احلى حاجه حصلتلي و احلى حد عرفته بجد و أقرب حد ليا بجد 🤍🤍
+و يارب السنين الي جايه نبداها دايما و احنا سوا 💗💗💗💗♥️♥️</div>
+    </div>
+
+    <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+
+    <script>
+        const music = document.getElementById('bg-music');
+
+        function showSurprise() {
+            const msg = document.getElementById('secret-message');
+            msg.style.display = 'block';
+            music.play().catch(() => {});
+        }
+
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = Math.random() > 0.25 ? '❄' : '✦';
+            snowflake.style.left = Math.random() * 95 + 'vw';
+            snowflake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            snowflake.style.opacity = (Math.random() * 0.65 + 0.25).toFixed(2);
+            snowflake.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => { snowflake.remove(); }, 7000);
+        }
+        setInterval(createSnowflake, 190);
+    </script>
+
+</body>
+</html>
